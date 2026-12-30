@@ -1,5 +1,11 @@
 # HelpBot Widget
 
+<!-- DS9-discovery -->
+**FAQ chatbot and customer support widget — source code and local demo.**
+
+Local FAQ management and embeddable help search; not a generative AI chatbot. Explore the documented setup, workflow and scope before adapting it; local portfolio MVP, not a hosted production service.
+<!-- /DS9-discovery -->
+
 <!-- DS9-visitor-intro -->
 **Put useful answers where people need them.**
 
