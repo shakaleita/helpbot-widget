@@ -2,6 +2,10 @@
 
 # HelpBot — المساعدة الذاتية للعملاء
 
+
+![مخطط آلية عمل HelpBot Widget](docs/portfolio-cover.svg)
+
+
 **الحلول الرقمية 9 | حلول برمجية قابلة للاستكشاف**
 
 [النسخة الإنجليزية](README.md) · [تحميل الشفرة المصدرية](https://github.com/shakaleita/helpbot-widget/archive/refs/heads/main.zip) · [نتائج الاختبارات](https://github.com/shakaleita/helpbot-widget/actions)
