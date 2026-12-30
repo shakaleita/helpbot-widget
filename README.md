@@ -1,5 +1,7 @@
 # HelpBot Widget
 
+[العربية](README.ar.md) · English edition
+
 <!-- DS9-discovery -->
 **FAQ chatbot and customer support widget — source code and local demo.**
 
