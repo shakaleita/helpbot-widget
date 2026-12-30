@@ -1,5 +1,16 @@
 # HelpBot Widget
 
+<!-- DS9-visitor-intro -->
+**Put useful answers where people need them.**
+
+Configure a synthetic FAQ and explore search and embeddable help behaviour without a paid AI service.
+
+[Explore the demo instructions](#local-development) · [Source ZIP](https://github.com/shakaleita/helpbot-widget/archive/refs/heads/main.zip) · [DS9 engineering portfolio](https://github.com/shakaleita)
+
+**Start with synthetic data on your own machine.** Read the setup and security limitations below before running or adapting the software. If the project is useful, star the repository and share a reproducible suggestion for improvement.
+<!-- /DS9-visitor-intro -->
+
+
 **Customer Self-service** · Python · Flask · JavaScript · Portfolio case study
 
 > Embeddable FAQ search widget backed by a Flask REST API and admin FAQ form.
