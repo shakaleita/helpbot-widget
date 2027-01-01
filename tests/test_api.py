@@ -1,6 +1,16 @@
 import os, tempfile, unittest, importlib, sys
 from pathlib import Path
 class FAQTest(unittest.TestCase):
+
+    def test_reviewed_faq_edit_rejects_stale_content(self):
+        ident=self.client.post('/api/faqs',json={'question':'Edit QA','answer':'Initial'}).json['id']
+        route=f'/api/faqs/{ident}'
+        digest=self.client.get(route+'/review').json['sha256']
+        body={'question':'Edit QA','answer':'Updated','category':'QA','expected_sha256':digest}
+        self.assertEqual(self.client.put(route,json=body).status_code,200)
+        body['answer']='Stale replacement'
+        self.assertEqual(self.client.put(route,json=body).status_code,409)
+        self.assertEqual(self.client.get(route+'/review').json['faq']['answer'],'Updated')
     def test_transaction_rolls_back_on_failure(self):
         """An exception must never leave a partially written transaction."""
         from importlib import import_module
