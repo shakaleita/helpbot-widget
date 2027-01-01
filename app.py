@@ -98,4 +98,30 @@ def export_faqs_csv():
     response.headers['Cache-Control'] = 'no-store'
     return response
 
+
+import hashlib,json
+def faq_digest(row):
+    return hashlib.sha256(json.dumps([row['question'],row['answer'],row['category']],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+
+@app.get('/api/faqs/<int:ident>/review')
+def review_faq(ident):
+    with conn() as db:
+        row=db.execute('SELECT * FROM faqs WHERE id=?',(ident,)).fetchone()
+        if not row:return jsonify(error='Not found'),404
+        return jsonify(faq=dict(row),sha256=faq_digest(row))
+
+@app.put('/api/faqs/<int:ident>')
+def edit_faq(ident):
+    body=request.get_json(silent=True)
+    if not isinstance(body,dict) or not all(isinstance(body.get(k),str) and body[k].strip() and len(body[k])<=limit for k,limit in [('question',500),('answer',10000),('category',100),('expected_sha256',64)]):
+        return jsonify(error='Provide valid question, answer, category and reviewed digest'),422
+    with conn() as db:
+        db.execute('BEGIN IMMEDIATE')
+        row=db.execute('SELECT * FROM faqs WHERE id=?',(ident,)).fetchone()
+        if not row:return jsonify(error='Not found'),404
+        if faq_digest(row)!=body['expected_sha256']:return jsonify(error='FAQ changed; review again'),409
+        db.execute('UPDATE faqs SET question=?,answer=?,category=? WHERE id=?',(body['question'].strip(),body['answer'].strip(),body['category'].strip(),ident))
+        result=db.execute('SELECT * FROM faqs WHERE id=?',(ident,)).fetchone()
+        return jsonify(faq=dict(result),sha256=faq_digest(result))
+
 if __name__=='__main__':app.run(debug=os.getenv('FLASK_DEBUG') == '1')
